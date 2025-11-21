@@ -1,0 +1,72 @@
+Affiliate Multi-Level Payout System – Developer Documentation (Updated)
+1. Overview
+This document provides a simple, text-based explanation of the Affiliate Multi-Level Payout System.
+The project is built using Core PHP, MySQL (PDO), Bootstrap, and jQuery. The system supports:
+- Creating users with hierarchical parent-child structure
+- Recording sales
+- Distributing affiliate commissions up to 5 levels
+- Maintaining wallet balances and logs
+2. Commission Structure
+Commissions are distributed automatically when a sale is recorded:
+Level 1 (Parent) -> 10%
+Level 2 -> 5%
+Level 3 -> 3%
+Level 4 -> 2%
+Level 5 -> 1%
+3. Database Structure
+The project uses three primary tables:
+Users Table:
+id, name, email, parent_id, password_hash, wallet_balance, created_at
+Defines the user hierarchy using parent_id.
+Sales Table:
+id, user_id, amount, created_at
+Tracks individual sales.
+Payouts Table:
+sale_id, recipient_user_id, level, percent, amount, created_at
+Stores the distributed commissions per sale.
+4. Core PHP Files
+connection.php:
+Handles secure PDO-based database connection.
+actions.php:
+Contains all backend logic including:
+- Creating users
+- Recording sales
+- Calculating 5-level affiliate commissions
+- Updating wallet balances
+- Logging payouts
+- Bulk user creation for testing
+- Clear database for re-running tests
+index.php:
+Provides frontend UI using Bootstrap and jQuery.
+Allows:
+- Adding users
+- Creating bulk test users using numbers
+- Recording sales
+- Viewing user list
+- Viewing sales and commission logs
+- Clearing database with one button for quick retesting
+5. Test Features
+The project includes extra functions to test quickly:
+- You can add users automatically using numeric generation (e.g., bulk create: 10 users).
+- You can clear the entire database safely using the "Clear All Data" option in the UI.
+This allows you to perform unlimited clean test runs without manually deleting tables.
+6. Setup Instructions
+1. Copy all files into your XAMPP htdocs directory.
+2. Import affiliate_db.sql into MySQL.
+3. Update database credentials in connection.php.
+4. Open the system using: http://localhost/affiliate_admin/index.php
+7. Testing Instructions
+1. Create multiple users with parent-child hierarchy or use bulk user creation.
+2. Record a sale for the deepest-level user.
+3. Verify:
+- Correct 10/5/3/2/1 commission distribution
+- Wallet balance updates
+- Logs in payouts table
+4. Use "Clear Database" to reset everything and run the test again.
+8. Conclusion
+This solution meets all machine test requirements by implementing:
+- Multi-level affiliate payout logic
+- Secure PDO-based backend
+- AJAX-driven interface
+- Clear and simple code structure
+- Built-in testing utilities for company evaluators
