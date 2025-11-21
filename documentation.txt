@@ -1,4 +1,4 @@
-Affiliate Multi-Level Payout System – Developer Documentation (Updated)
+Affiliate Multi-Level Payout System – Developer Documentation 
 1. Overview
 This document provides a simple, text-based explanation of the Affiliate Multi-Level Payout System.
 The project is built using Core PHP, MySQL (PDO), Bootstrap, and jQuery. The system supports:
@@ -69,4 +69,5 @@ This solution meets all machine test requirements by implementing:
 - Secure PDO-based backend
 - AJAX-driven interface
 - Clear and simple code structure
+
 - Built-in testing utilities for company evaluators
